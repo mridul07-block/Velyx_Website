@@ -21,6 +21,16 @@ describe("service pages", () => {
     expect(screen.getByRole("link", { name: "Get your agent" })).toHaveAttribute("href", "#agents");
   });
 
+  it("offers the live voice demo on the voice agents page only, in a new tab", async () => {
+    renderWithProviders(<AppRoutes />, { route: "/services/voice-agents" });
+    const demo = await screen.findByRole("link", { name: /try the live demo/i });
+    expect(demo).toHaveAttribute("href", "https://voice.velyxlabs.in/");
+    expect(demo).toHaveAttribute("target", "_blank");
+    expect(demo).toHaveAttribute("rel", "noopener noreferrer");
+    const others = SERVICES.filter((s) => s.slug !== "voice-agents");
+    expect(others.every((s) => !s.demo)).toBe(true);
+  });
+
   it("sends an unknown service to the not-found page", async () => {
     renderWithProviders(<AppRoutes />, { route: "/services/teleportation" });
     expect(await screen.findByRole("heading", { level: 1, name: /page not found/i })).toBeInTheDocument();

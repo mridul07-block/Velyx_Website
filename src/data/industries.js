@@ -39,6 +39,8 @@ export const INDUSTRIES = [
     slug: "real-estate",
     short: "Real estate",
     title: "Real estate automation & agents",
+    // The live voice agent demo (a fictional agency); shown as "Try the live demo".
+    demo: "https://voice.velyxlabs.in/",
     copy: "Agents that answer every portal and ad lead in minutes, qualify buyers, book site visits and keep the CRM current, plus statements and reports that build themselves.",
     tags: ["Claude", "WhatsApp", "CRM", "Voice AI", "n8n", "Dashboards"],
     includes: [

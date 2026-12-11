@@ -40,6 +40,8 @@ export const SERVICES = [
     film: filmFor("voice-agents"),
     short: "Voice agents",
     title: "AI voice agents",
+    // The live agent demo; the page shows a "Try the live demo" button for it.
+    demo: "https://voice.velyxlabs.in/",
     copy: "AI voice agents that pick up every call, answer in a natural voice, book appointments and qualify leads around the clock, then hand off to your team.",
     tags: ["Vapi", "Retell", "ElevenLabs", "Twilio", "Claude", "CRM"],
     art: "voice",

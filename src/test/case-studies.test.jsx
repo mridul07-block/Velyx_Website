@@ -30,6 +30,14 @@ describe("case studies", () => {
     expect(screen.queryByRole("heading", { name: "Related work" })).toBeNull();
   });
 
+  it("offers the live voice demo on the real estate page only, in a new tab", async () => {
+    renderWithProviders(<AppRoutes />, { route: "/case-studies/real-estate" });
+    const demo = await screen.findByRole("link", { name: /try the live demo/i });
+    expect(demo).toHaveAttribute("href", "https://voice.velyxlabs.in/");
+    expect(demo).toHaveAttribute("target", "_blank");
+    expect(INDUSTRIES.filter((i) => i.slug !== "real-estate").every((i) => !i.demo)).toBe(true);
+  });
+
   it("sends an unknown industry to the not-found page", async () => {
     renderWithProviders(<AppRoutes />, { route: "/case-studies/space" });
     expect(await screen.findByRole("heading", { level: 1, name: /page not found/i })).toBeInTheDocument();

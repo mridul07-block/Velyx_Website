@@ -23,6 +23,17 @@ describe("/work", () => {
     expect(PROJECTS.find((p) => p.slug === "getlandy").cover.src).toBe("/work/getlandy/landing-wide.webp");
   });
 
+  it("lists the Velyx Voice live demo 6th, as AI work with its live site and a fictional-brand note", async () => {
+    const { container } = renderWithProviders(<AppRoutes />, { route: "/work" });
+    await screen.findByRole("heading", { level: 1, name: "Latest projects" });
+    expect(cards(container)[5]).toBe("/work/velyx-voice");
+    const voice = PROJECTS.find((p) => p.slug === "velyx-voice");
+    expect(voice).toMatchObject({ url: "https://voice.velyxlabs.in/", types: ["ai"], featured: false });
+    expect(voice.cover).toMatchObject({ src: "/work/velyx-voice/hero.webp", w: 1440, h: 720 });
+    expect(voice.note).toMatch(/fictional/i);
+    expect(container.querySelector('a.pcard__site[href="https://voice.velyxlabs.in/"]')).toHaveTextContent("voice.velyxlabs.in");
+  });
+
   it("lists the client sites, with Aurelle 5th playing its scroll recording", async () => {
     const { container } = renderWithProviders(<AppRoutes />, { route: "/work" });
     await screen.findByRole("heading", { level: 1, name: "Latest projects" });

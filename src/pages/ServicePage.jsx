@@ -28,6 +28,11 @@ export default function ServicePage() {
           <div className="hero__actions">
             <a href="#agents" className="btn btn--intro"><BtnLabel>Get your agent</BtnLabel></a>
             <IntroCallButton className="btn--light">Book an intro call</IntroCallButton>
+            {s.demo && (
+              <a href={s.demo} target="_blank" rel="noopener noreferrer" className="btn btn--secondary">
+                Try the live demo <span aria-hidden="true">↗</span>
+              </a>
+            )}
           </div>
         </div>
         <div className="container">
